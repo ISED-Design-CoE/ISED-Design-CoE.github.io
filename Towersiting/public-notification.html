@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Enter proposal details for the public notification of an antenna system."
+    />
+    <title>Public notifications - Proposal details - Tower siting portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.esm.js"
+    ></script>
+    <link rel="stylesheet" href="./notification-progress.css" />
+    <script src="./notification-progress.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .account-summary {
+        margin-block-start: var(--gcds-spacing-300);
+        margin-inline-start: auto;
+        padding-inline-start: var(--gcds-spacing-300);
+      }
+
+      .account-row,
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--gcds-spacing-150);
+      }
+
+      .account-row {
+        justify-content: flex-end;
+      }
+
+      .account-row + .account-row {
+        margin-block-start: var(--gcds-spacing-150);
+      }
+
+      .review-notice,
+      .form-actions,
+      #form-feedback {
+        margin-block: var(--gcds-spacing-300);
+      }
+
+      .form-panel {
+        min-width: 0;
+        padding: var(--gcds-spacing-200);
+        border: 1px solid var(--gcds-color-grayscale-200);
+      }
+
+      .form-panel > gcds-radios + gcds-radios,
+      .form-panel > gcds-checkboxes + gcds-radios,
+      .form-panel > gcds-notice {
+        display: block;
+        margin-block-start: var(--gcds-spacing-300);
+      }
+
+      .contact-grid {
+        margin-block-end: var(--gcds-spacing-300);
+      }
+
+      .office-address {
+        margin-block-start: var(--gcds-spacing-200);
+        padding-inline-start: var(--gcds-spacing-200);
+        border-inline-start: 3px solid var(--gcds-color-grayscale-200);
+        font-style: normal;
+      }
+
+      gcds-date-modified {
+        display: block;
+        margin-block: var(--gcds-spacing-600);
+      }
+
+      @media (max-width: 30rem) {
+        .account-summary {
+          padding-inline-start: 0;
+        }
+
+        .account-row {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <gcds-header lang="en" lang-href="#" skip-to-href="#main-content">
+      <gcds-top-nav slot="menu" label="Tower siting portal" alignment="end">
+        <gcds-nav-link slot="home" href="./dashboard.html">
+          Tower siting portal
+        </gcds-nav-link>
+      </gcds-top-nav>
+      <gcds-breadcrumbs slot="breadcrumb">
+        <gcds-breadcrumbs-item href="./dashboard.html">
+          Tower siting portal dashboard
+        </gcds-breadcrumbs-item>
+      </gcds-breadcrumbs>
+      <div class="account-summary" slot="account">
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Signed in as:
+            <gcds-link href="#account" size="small">Wendi Smith</gcds-link>
+          </gcds-text>
+          <gcds-button button-role="primary" type="button" size="small">
+            Sign out
+          </gcds-button>
+        </div>
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Representing: ABC Corporation
+          </gcds-text>
+          <gcds-button
+            button-role="secondary"
+            type="link"
+            href="#change-company"
+            size="small"
+          >
+            Change company
+          </gcds-button>
+        </div>
+      </div>
+    </gcds-header>
+
+    <gcds-container id="main-content" layout="page" tag="main">
+      <gcds-heading tag="h1">Public notifications - Proposal details</gcds-heading>
+
+      <nav class="progress" aria-label="Notification record progress">
+        <ol class="progress__steps">
+          <li class="progress__step progress__step--complete">
+            <span class="progress__marker" aria-hidden="true">
+              <gcds-icon name="checkmark-circle" size="text-small"></gcds-icon>
+            </span>
+            <gcds-link href="./initial-intentions.html" size="small">
+              <gcds-sr-only>Step 1, complete:</gcds-sr-only>
+              Initial intentions
+            </gcds-link>
+          </li>
+          <li class="progress__step" aria-current="step">
+            <span class="progress__marker" aria-hidden="true">2</span>
+            <gcds-sr-only>Step 2 of 8:</gcds-sr-only>
+            Public notification
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">3</span>
+            <gcds-sr-only>Step 3, not started:</gcds-sr-only>
+            Signage
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">4</span>
+            <gcds-sr-only>Step 4, not started:</gcds-sr-only>
+            Publication
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">5</span>
+            <gcds-sr-only>Step 5, not started:</gcds-sr-only>
+            Consultation
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="lua-locked"
+            >
+              <span class="progress__marker">
+                <svg class="progress__lock" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 6, locked:</gcds-sr-only>
+              LUA decision
+            </button>
+            <span class="progress__tooltip" id="lua-locked" role="tooltip">
+              Complete the preceding steps to unlock the LUA decision stage.
+            </span>
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="outcome-locked"
+            >
+              <span class="progress__marker">
+                <svg class="progress__lock" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 7, locked:</gcds-sr-only>
+              Outcome
+            </button>
+            <span class="progress__tooltip" id="outcome-locked" role="tooltip">
+              Complete the preceding steps to unlock the outcome stage.
+            </span>
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="close-locked"
+            >
+              <span class="progress__marker">
+                <svg class="progress__lock" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 8, locked:</gcds-sr-only>
+              Close record
+            </button>
+            <span class="progress__tooltip" id="close-locked" role="tooltip">
+              Complete the preceding steps before closing this record.
+            </span>
+          </li>
+        </ol>
+        <div class="progress__hint">
+          <gcds-text size="small" margin-bottom="0" character-limit="false">
+            Hover over or focus on a locked step to see what it is waiting for.
+          </gcds-text>
+        </div>
+      </nav>
+
+      <gcds-details details-title="Proposal: Rockcliffe North Self-Support Tower - 42 m">
+        <gcds-text margin-bottom="150">
+          <strong>Proponent:</strong> ABC Corporation<br />
+          <strong>Type of antenna system:</strong> Self-supporting tower<br />
+          <strong>Height above ground level:</strong> 42 m
+        </gcds-text>
+        <gcds-text size="small" margin-bottom="0">
+          Sample proposal for this prototype. Information entered on the initial
+          intentions page is not carried over.
+        </gcds-text>
+      </gcds-details>
+
+      <gcds-notice
+        class="review-notice"
+        notice-role="info"
+        notice-title="ISED review: awaiting"
+        notice-title-tag="h2"
+      >
+        <ul>
+          <li>
+            Once ISED has reviewed your initial intentions, any ATRIS or IAA
+            notification requirements will be added to this record.
+          </li>
+          <li>
+            If you change your initial intentions after that review, it goes back
+            to ISED. ISED's review does not hold up publication; it only affects
+            whether the process can be completed.
+          </li>
+        </ul>
+      </gcds-notice>
+
+      <form id="public-notification-form" novalidate>
+        <gcds-error-summary></gcds-error-summary>
+        <gcds-grid columns="minmax(0, 1fr)" gap="300">
+          <gcds-textarea
+            textarea-id="antenna-purpose"
+            name="antenna-purpose"
+            label="Proposed antenna system purpose"
+            rows="3"
+            required
+          ></gcds-textarea>
+          <gcds-textarea
+            textarea-id="telecommunication-improvements"
+            name="telecommunication-improvements"
+            label="How will the tower improve telecommunication in the area?"
+            rows="3"
+            required
+          ></gcds-textarea>
+          <gcds-textarea
+            textarea-id="proposal-justification"
+            name="proposal-justification"
+            label="Justification for proposal"
+            rows="3"
+            required
+          ></gcds-textarea>
+
+          <div class="form-panel">
+            <gcds-radios
+              name="existing-structure"
+              legend="Have you identified a viable existing structure for sharing?"
+              options='[{"id":"existing-structure-yes","label":"Yes","value":"yes"},{"id":"existing-structure-no","label":"No","value":"no"}]'
+            ></gcds-radios>
+          </div>
+
+          <gcds-textarea
+            textarea-id="alternate-sites"
+            name="alternate-sites"
+            label="Alternate sites considered and why not selected"
+            rows="3"
+            required
+          ></gcds-textarea>
+          <gcds-textarea
+            textarea-id="future-sharing"
+            name="future-sharing"
+            label="Future sharing possibilities"
+            rows="3"
+            required
+          ></gcds-textarea>
+          <gcds-textarea
+            textarea-id="local-surroundings"
+            name="local-surroundings"
+            label="How is the proponent integrating the antenna into local surroundings?"
+            rows="3"
+            required
+          ></gcds-textarea>
+
+          <section class="form-panel" aria-labelledby="safety-code-heading">
+            <gcds-heading tag="h2" id="safety-code-heading" margin-top="0" margin-bottom="200">
+              Safety Code 6 compliance
+            </gcds-heading>
+            <gcds-checkboxes
+              name="safety-code-attestation"
+              options='[{"id":"safety-code-attestation","label":"I attest this installation will comply with Health Canada Safety Code 6, including combined effects.","value":"attested"}]'
+              required
+            ></gcds-checkboxes>
+            <gcds-radios
+              name="safety-signage"
+              legend="SC6 signage required?"
+              options='[{"id":"safety-signage-yes","label":"Yes","value":"yes"},{"id":"safety-signage-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="safety-access"
+              legend="SC6 access control required?"
+              options='[{"id":"safety-access-yes","label":"Yes","value":"yes"},{"id":"safety-access-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+          </section>
+
+          <gcds-textarea
+            textarea-id="environmental-considerations"
+            name="environmental-considerations"
+            label="Environmental considerations"
+            rows="3"
+            required
+          ></gcds-textarea>
+
+          <div class="form-panel">
+            <gcds-radios
+              name="aeronautical-requirements"
+              legend="Transport Canada aeronautical requirements available?"
+              options='[{"id":"aeronautical-yes","label":"Yes","value":"yes"},{"id":"aeronautical-no","label":"No","value":"no"}]'
+            ></gcds-radios>
+          </div>
+
+          <gcds-textarea
+            textarea-id="air-navigation"
+            name="air-navigation"
+            label="NAV CANADA air navigation facilities"
+            rows="3"
+            required
+          ></gcds-textarea>
+
+          <gcds-checkboxes
+            name="additional-attestations"
+            legend="Additional attestations"
+            options='[{"id":"nav-canada-attestation","label":"I attest that the Land Use Proposal (LUWSP) form has been submitted to Nav Canada.","value":"nav-canada"},{"id":"immunity-attestation","label":"I attest compliance with radio frequency immunity criteria.","value":"immunity"},{"id":"engineering-attestation","label":"I attest good engineering practices.","value":"engineering"}]'
+          ></gcds-checkboxes>
+
+          <div class="form-panel">
+            <gcds-radios
+              name="broadcast-stations"
+              legend="Broadcast stations within 2 km of the proposed antenna system?"
+              hint="This question appears because the sample antenna height above ground is 42 m, exceeding the 30 m threshold."
+              options='[{"id":"broadcast-yes","label":"Yes","value":"yes"},{"id":"broadcast-no","label":"No","value":"no"}]'
+            ></gcds-radios>
+          </div>
+
+          <gcds-file-uploader
+            uploader-id="supporting-documents"
+            name="supporting-documents"
+            label="Supporting documents"
+            hint="Documents uploaded to the live service will appear on the public page and be visible to everyone. In this prototype, files are selected locally only; nothing is uploaded."
+            multiple
+          ></gcds-file-uploader>
+
+          <section class="form-panel" aria-labelledby="proponent-contact">
+            <gcds-heading tag="h2" id="proponent-contact" margin-top="0" margin-bottom="200">
+              Proponent contact info
+            </gcds-heading>
+            <gcds-text size="small">Prefilled from your sample profile.</gcds-text>
+            <gcds-grid
+              columns="minmax(0, 1fr)"
+              columns-tablet="repeat(2, minmax(0, 1fr))"
+              gap="300"
+            >
+              <div>
+                <gcds-text margin-bottom="150"><strong>Full name</strong></gcds-text>
+                <gcds-text margin-bottom="0">Wendi Smith</gcds-text>
+              </div>
+              <div>
+                <gcds-text margin-bottom="150"><strong>Mailing address</strong></gcds-text>
+                <gcds-text margin-bottom="0">
+                  123 Bank St, Suite 200, Ottawa, ON K2P 2P2
+                </gcds-text>
+              </div>
+              <div>
+                <gcds-text margin-bottom="150"><strong>Phone number</strong></gcds-text>
+                <gcds-text margin-bottom="0">613-555-0100</gcds-text>
+              </div>
+              <div>
+                <gcds-text margin-bottom="150"><strong>Email</strong></gcds-text>
+                <gcds-text margin-bottom="0">
+                  w.smith@abccorporation.example
+                </gcds-text>
+              </div>
+            </gcds-grid>
+          </section>
+
+          <section class="form-panel" aria-labelledby="lua-contact">
+            <gcds-heading tag="h2" id="lua-contact" margin-top="0" margin-bottom="200">
+              LUA contact info
+            </gcds-heading>
+            <gcds-grid
+              class="contact-grid"
+              columns="minmax(0, 1fr)"
+              columns-tablet="repeat(2, minmax(0, 1fr))"
+              gap="300"
+            >
+              <gcds-input
+                input-id="lua-name"
+                name="lua-name"
+                label="Full name"
+                size="75"
+                required
+              ></gcds-input>
+              <gcds-input
+                input-id="lua-address"
+                name="lua-address"
+                label="Mailing address"
+                size="75"
+                required
+              ></gcds-input>
+              <gcds-input
+                input-id="lua-phone"
+                name="lua-phone"
+                label="Phone number"
+                type="tel"
+                size="20"
+                required
+              ></gcds-input>
+              <gcds-input
+                input-id="lua-email"
+                name="lua-email"
+                label="Email"
+                type="email"
+                size="75"
+                required
+              ></gcds-input>
+            </gcds-grid>
+            <gcds-notice
+              notice-role="info"
+              notice-title="Other affected land-use authorities"
+              notice-title-tag="h3"
+            >
+              <ul>
+                <li>
+                  Neighbouring authorities within three times the tower height
+                  are not entered in the portal. You notify them yourself,
+                  outside the portal.
+                </li>
+                <li>
+                  Only the land-use authority named above has the 45-day window,
+                  and only its Letter of Concurrence is valid.
+                </li>
+              </ul>
+            </gcds-notice>
+          </section>
+
+          <section class="form-panel" aria-labelledby="ised-contact">
+            <gcds-heading tag="h2" id="ised-contact" margin-top="0" margin-bottom="200">
+              ISED district office contact info
+            </gcds-heading>
+            <gcds-select
+              select-id="ised-office"
+              name="ised-office"
+              label="Select ISED district office"
+              hint="Sample office for this prototype. Automatic office selection based on tower location is not connected."
+              value="eastern-northern-ontario"
+            >
+              <option value="eastern-northern-ontario">
+                Eastern and Northern Ontario District Office
+              </option>
+            </gcds-select>
+            <div class="office-address">
+              <gcds-text size="small" margin-bottom="150">
+                2 Queen Street East<br />
+                Sault Ste. Marie, ON P6A 1Y3
+              </gcds-text>
+              <gcds-link
+                href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en"
+                size="small"
+              >
+                Spectrum management and telecommunications
+              </gcds-link>
+            </div>
+          </section>
+        </gcds-grid>
+
+        <gcds-text size="small" class="review-notice">
+          Prototype only. No information or documents are saved or sent to ISED.
+        </gcds-text>
+        <div class="form-actions">
+          <gcds-button type="link" button-role="secondary" href="./initial-intentions.html">
+            <gcds-icon name="chevron-left" margin-right="100"></gcds-icon>
+            Back
+          </gcds-button>
+          <gcds-button id="save-draft" type="button" button-role="secondary">
+            Save draft
+          </gcds-button>
+          <gcds-button type="submit" button-role="primary">
+            Continue to signage
+            <gcds-icon name="chevron-right" margin-left="100"></gcds-icon>
+          </gcds-button>
+        </div>
+        <div id="form-feedback" role="status" aria-live="polite" hidden>
+          <gcds-notice notice-role="info" notice-title="Prototype only" notice-title-tag="h2">
+            <gcds-text id="feedback-text" margin-bottom="0"></gcds-text>
+          </gcds-notice>
+        </div>
+      </form>
+
+      <gcds-date-modified>2026-12-01</gcds-date-modified>
+    </gcds-container>
+
+    <gcds-footer
+      display="compact"
+      lang="en"
+      contextual-heading="Government of Canada"
+      contextual-links='{"All contacts":"https://www.canada.ca/en/contact.html","Departments and agencies":"https://www.canada.ca/en/government/dept.html","About government":"https://www.canada.ca/en/government/system.html"}'
+      sub-links="{}"
+    ></gcds-footer>
+
+    <script type="module">
+      const form = document.querySelector("#public-notification-form");
+      const feedback = document.querySelector("#form-feedback");
+      const feedbackText = document.querySelector("#feedback-text");
+      const fields = [
+        ...form.querySelectorAll(
+          "gcds-textarea, gcds-input, gcds-select, gcds-radios, gcds-checkboxes, gcds-file-uploader",
+        ),
+      ];
+
+      function showFeedback(message) {
+        feedbackText.textContent = message;
+        feedback.hidden = false;
+        feedback.scrollIntoView({ block: "nearest" });
+      }
+
+      document.querySelector("#save-draft").addEventListener("click", () => {
+        showFeedback(
+          "Saving drafts is not connected in this prototype. No information or documents have been stored.",
+        );
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        feedback.hidden = true;
+        await Promise.all(fields.map((field) => field.validate()));
+        const validity = await Promise.all(
+          fields.map((field) => field.checkValidity()),
+        );
+        if (validity.every(Boolean)) {
+          showFeedback(
+            "The proposal details are complete. The signage page is not available in this prototype yet. No information or documents have been saved or submitted.",
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

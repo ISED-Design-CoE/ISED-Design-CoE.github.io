@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Enter the initial intentions for a tower siting notification record."
+    />
+    <title>Initial intentions - Tower siting portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.esm.js"
+    ></script>
+    <link rel="stylesheet" href="./notification-progress.css" />
+    <script src="./notification-progress.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .account-summary {
+        margin-block-start: var(--gcds-spacing-300);
+        margin-inline-start: auto;
+        padding-inline-start: var(--gcds-spacing-300);
+      }
+
+      .account-row,
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--gcds-spacing-150);
+      }
+
+      .account-row {
+        justify-content: flex-end;
+      }
+
+      .account-row + .account-row {
+        margin-block-start: var(--gcds-spacing-150);
+      }
+
+      .form-section {
+        margin-block: var(--gcds-spacing-400);
+        border: 1px solid var(--gcds-color-grayscale-100);
+      }
+
+      .form-section__heading {
+        margin: 0;
+        padding: var(--gcds-spacing-150) var(--gcds-spacing-200);
+        background: var(--gcds-color-grayscale-50);
+        color: var(--gcds-color-grayscale-800);
+        font: var(--gcds-font-text);
+        font-weight: 700;
+      }
+
+      .form-section__body {
+        padding: var(--gcds-spacing-300);
+      }
+
+      .impact-questions > gcds-radios + gcds-radios {
+        padding-block-start: var(--gcds-spacing-300);
+        border-block-start: 1px solid var(--gcds-color-grayscale-100);
+      }
+
+      .form-actions,
+      #form-feedback,
+      .submission-notice {
+        margin-block: var(--gcds-spacing-300);
+      }
+
+      gcds-date-modified {
+        display: block;
+        margin-block: var(--gcds-spacing-600);
+      }
+
+      @media (max-width: 30rem) {
+        .account-summary {
+          padding-inline-start: 0;
+        }
+
+        .account-row {
+          justify-content: flex-start;
+        }
+
+        .form-section__body {
+          padding: var(--gcds-spacing-200);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <gcds-header lang="en" lang-href="#" skip-to-href="#main-content">
+      <gcds-top-nav slot="menu" label="Tower siting portal" alignment="end">
+        <gcds-nav-link slot="home" href="./dashboard.html">
+          Tower siting portal
+        </gcds-nav-link>
+      </gcds-top-nav>
+      <gcds-breadcrumbs slot="breadcrumb">
+        <gcds-breadcrumbs-item href="./dashboard.html">
+          Tower siting portal dashboard
+        </gcds-breadcrumbs-item>
+      </gcds-breadcrumbs>
+      <div class="account-summary" slot="account">
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Signed in as:
+            <gcds-link href="#account" size="small">Wendi Smith</gcds-link>
+          </gcds-text>
+          <gcds-button button-role="" type="button" size="small">
+            Sign out
+          </gcds-button>
+        </div>
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Representing: ABC Corporation
+          </gcds-text>
+          <gcds-button
+            button-role="secondary"
+            type="link"
+            href="#change-company"
+            size="small"
+          >
+            Change company
+          </gcds-button>
+        </div>
+      </div>
+    </gcds-header>
+
+    <gcds-container id="main-content" layout="page" tag="main">
+      <gcds-heading tag="h1">Initial intentions</gcds-heading>
+
+      <nav class="progress" aria-label="Notification record progress">
+        <ol class="progress__steps">
+          <li class="progress__step" aria-current="step">
+            <span class="progress__marker" aria-hidden="true">1</span>
+            <gcds-sr-only>Step 1 of 8:</gcds-sr-only>
+            Initial intentions
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">2</span>
+            <gcds-sr-only>Step 2, not started:</gcds-sr-only>
+            <gcds-link href="./public-notification.html" size="small">
+              Public notification
+            </gcds-link>
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">3</span>
+            <gcds-sr-only>Step 3, not started:</gcds-sr-only>
+            Signage
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">4</span>
+            <gcds-sr-only>Step 4, not started:</gcds-sr-only>
+            Publication
+          </li>
+          <li class="progress__step">
+            <span class="progress__marker" aria-hidden="true">5</span>
+            <gcds-sr-only>Step 5, not started:</gcds-sr-only>
+            Consultation
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="lua-locked"
+            >
+              <span class="progress__marker">
+                <svg
+                  class="progress__lock"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 6, locked:</gcds-sr-only>
+              LUA decision
+            </button>
+            <span class="progress__tooltip" id="lua-locked" role="tooltip">
+              Complete the preceding steps to unlock the LUA decision stage.
+            </span>
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="outcome-locked"
+            >
+              <span class="progress__marker">
+                <svg
+                  class="progress__lock"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 7, locked:</gcds-sr-only>
+              Outcome
+            </button>
+            <span class="progress__tooltip" id="outcome-locked" role="tooltip">
+              Complete the preceding steps to unlock the outcome stage.
+            </span>
+          </li>
+          <li class="progress__step">
+            <button
+              class="progress__locked"
+              type="button"
+              aria-disabled="true"
+              aria-describedby="close-locked"
+            >
+              <span class="progress__marker">
+                <svg
+                  class="progress__lock"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="7" width="9" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" />
+                </svg>
+              </span>
+              <gcds-sr-only>Step 8, locked:</gcds-sr-only>
+              Close record
+            </button>
+            <span class="progress__tooltip" id="close-locked" role="tooltip">
+              Complete the preceding steps before closing this record.
+            </span>
+          </li>
+        </ol>
+        <div class="progress__hint">
+          <gcds-text size="small" margin-bottom="0" character-limit="false">
+            Hover over or focus on a locked step to see what it is waiting for.
+          </gcds-text>
+        </div>
+      </nav>
+
+      <gcds-notice
+        notice-role="info"
+        notice-title="Before you proceed"
+        notice-title-tag="h2"
+      >
+        <gcds-text margin-bottom="0">
+          Ensure you have checked this proposal against the
+          <gcds-link
+            href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/antenna-systems/cpc-2-0-03-radiocommunication-and-broadcasting-antenna-systems"
+            >Section 6 exclusion criteria</gcds-link
+          >
+          and completed your existing infrastructure search.
+        </gcds-text>
+      </gcds-notice>
+
+      <form id="initial-intentions-form" novalidate>
+        <gcds-error-summary></gcds-error-summary>
+
+        <section class="form-section" aria-labelledby="filing-party">
+          <h2 class="form-section__heading" id="filing-party">Filing party</h2>
+          <div class="form-section__body">
+            <gcds-select
+              select-id="filing-company"
+              name="filing-company"
+              label="Filing on behalf of"
+              hint="Company you hold an unexpired letter of authority for."
+              default-value="Select a company"
+              required
+            >
+              <option value="abc-corporation">ABC Corporation</option>
+            </gcds-select>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="proposal-identification">
+          <h2 class="form-section__heading" id="proposal-identification">
+            Proposal identification
+          </h2>
+          <gcds-grid
+            class="form-section__body"
+            columns="minmax(0, 1fr)"
+            gap="300"
+          >
+            <gcds-input
+              input-id="proposal-name"
+              name="proposal-name"
+              label="Proposal name"
+              size="75"
+              required
+            ></gcds-input>
+            <gcds-radios
+              name="previous-proposal"
+              legend="Previous proposal?"
+              options='[{"id":"previous-yes","label":"Yes","value":"yes"},{"id":"previous-no","label":"No","value":"no","checked":true}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="proposal-type"
+              legend="Type of proposal"
+              options='[{"id":"proposal-new","label":"New antenna system","value":"new"},{"id":"proposal-modification","label":"Modification to existing antenna system","value":"modification"}]'
+              required
+            ></gcds-radios>
+            <gcds-input
+              input-id="land-use-authority"
+              name="land-use-authority"
+              label="Land Use Authority (LUA)"
+              size="75"
+              required
+            ></gcds-input>
+            <gcds-date-input
+              name="publication-date"
+              legend="Expected publication date"
+              format="iso"
+              hint="Helps ISED plan its review. The actual publication date is set when you publish."
+              required
+            ></gcds-date-input>
+          </gcds-grid>
+        </section>
+
+        <section class="form-section" aria-labelledby="structural-details">
+          <h2 class="form-section__heading" id="structural-details">
+            Structural details
+          </h2>
+          <gcds-grid
+            class="form-section__body"
+            columns="minmax(0, 1fr)"
+            gap="300"
+          >
+            <gcds-select
+              select-id="antenna-type"
+              name="antenna-type"
+              label="Type of antenna system"
+              default-value="Select type"
+              required
+            >
+              <option value="self-supporting">Self-supporting tower</option>
+              <option value="guyed">Guyed tower</option>
+              <option value="monopole">Monopole</option>
+              <option value="rooftop">Rooftop antenna</option>
+              <option value="other">Other</option>
+            </gcds-select>
+            <gcds-grid
+              columns="minmax(0, 1fr)"
+              columns-tablet="repeat(2, minmax(0, 1fr))"
+              gap="300"
+            >
+              <gcds-input
+                input-id="latitude"
+                name="latitude"
+                label="Latitude"
+                type="number"
+                inputmode="decimal"
+                min="-90"
+                max="90"
+                step="any"
+                hint="Decimal degrees, from -90 to 90."
+                required
+              ></gcds-input>
+              <gcds-input
+                input-id="longitude"
+                name="longitude"
+                label="Longitude"
+                type="number"
+                inputmode="decimal"
+                min="-180"
+                max="180"
+                step="any"
+                hint="Decimal degrees, from -180 to 180."
+                required
+              ></gcds-input>
+            </gcds-grid>
+            <gcds-input
+              input-id="proposal-height"
+              name="proposal-height"
+              label="Proposal height above ground level"
+              hint="In metres."
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              size="6"
+              required
+            ></gcds-input>
+            <gcds-radios
+              name="federal-land"
+              legend="Is the structure on federal land?"
+              options='[{"id":"federal-yes","label":"Yes","value":"yes"},{"id":"federal-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+          </gcds-grid>
+        </section>
+
+        <section class="form-section" aria-labelledby="indigenous-impacts">
+          <h2 class="form-section__heading" id="indigenous-impacts">
+            Potential impacts to indigenous rights and claims
+          </h2>
+          <gcds-grid
+            class="form-section__body impact-questions"
+            columns="minmax(0, 1fr)"
+            gap="300"
+          >
+            <gcds-text margin-bottom="0">
+              All questions in this section are required. Select Yes or No for
+              each question.
+            </gcds-text>
+            <gcds-radios
+              name="aboriginal-right"
+              legend="Could the project affect an established or claimed Aboriginal right?"
+              options='[{"id":"aboriginal-right-yes","label":"Yes","value":"yes"},{"id":"aboriginal-right-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="treaty-right"
+              legend="Could the project affect an established or claimed Treaty right?"
+              options='[{"id":"treaty-right-yes","label":"Yes","value":"yes"},{"id":"treaty-right-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="aboriginal-title"
+              legend="Has Aboriginal title been asserted or established in the area?"
+              options='[{"id":"aboriginal-title-yes","label":"Yes","value":"yes"},{"id":"aboriginal-title-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="notification-agreement"
+              legend="Does a treaty or other existing agreement have any specific provisions that may necessitate a notification?"
+              options='[{"id":"agreement-yes","label":"Yes","value":"yes"},{"id":"agreement-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="cultural-significance"
+              legend="Will the proposed tower be located on, or adjacent to, an area of cultural significance (e.g. a historic burial or ceremonial site)?"
+              options='[{"id":"cultural-yes","label":"Yes","value":"yes"},{"id":"cultural-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+            <gcds-radios
+              name="reserve"
+              legend="Located on a Reserve?"
+              options='[{"id":"reserve-yes","label":"Yes","value":"yes"},{"id":"reserve-no","label":"No","value":"no"}]'
+              required
+            ></gcds-radios>
+          </gcds-grid>
+        </section>
+
+        <section class="form-section" aria-labelledby="contact">
+          <h2 class="form-section__heading" id="contact">Contact</h2>
+          <gcds-grid
+            class="form-section__body"
+            columns="minmax(0, 1fr)"
+            gap="300"
+          >
+            <gcds-input
+              input-id="full-name"
+              name="full-name"
+              label="Full name"
+              autocomplete="name"
+              value="Wendi Smith"
+              size="75"
+              required
+            ></gcds-input>
+            <gcds-input
+              input-id="position-title"
+              name="position-title"
+              label="Position title"
+              autocomplete="organization-title"
+              value="Site Development Lead"
+              size="75"
+              required
+            ></gcds-input>
+            <gcds-input
+              input-id="mailing-address"
+              name="mailing-address"
+              label="Mailing address"
+              autocomplete="street-address"
+              value="123 Bank St, Suite 200, Ottawa, ON K2P 2P2"
+              size="75"
+              required
+            ></gcds-input>
+            <gcds-input
+              input-id="email"
+              name="email"
+              label="Email"
+              type="email"
+              autocomplete="email"
+              value="w.smith@abccorporation.example"
+              size="75"
+              required
+            ></gcds-input>
+          </gcds-grid>
+        </section>
+
+        <gcds-checkboxes
+          name="lua-attestation"
+          options='[{"id":"lua-attestation","label":"I attest that the applicable Land Use Authority (LUA) has been engaged.","value":"attested"}]'
+          required
+        ></gcds-checkboxes>
+
+        <gcds-notice
+          class="submission-notice"
+          notice-role="info"
+          notice-title="Submitting your initial intentions"
+          notice-title-tag="h2"
+        >
+          <gcds-text margin-bottom="0">
+            Submitting your initial intentions notifies ISED for review. Any
+            changes made after the review will be sent to ISED for another
+            review.
+          </gcds-text>
+        </gcds-notice>
+
+        <div class="form-actions">
+          <gcds-button id="save-draft" type="button" button-role="secondary">
+            Save draft
+          </gcds-button>
+          <gcds-button type="submit" button-role="primary">
+            Submit initial intentions
+            <gcds-icon name="chevron-right" margin-left="100"></gcds-icon>
+          </gcds-button>
+        </div>
+
+        <div id="form-feedback" role="status" aria-live="polite" hidden>
+          <gcds-notice
+            notice-role="info"
+            notice-title="Prototype only"
+            notice-title-tag="h2"
+          >
+            <gcds-text id="feedback-text" margin-bottom="0"></gcds-text>
+          </gcds-notice>
+        </div>
+      </form>
+
+      <gcds-date-modified>2026-12-01</gcds-date-modified>
+    </gcds-container>
+
+    <gcds-footer
+      display="compact"
+      lang="en"
+      contextual-heading="Government of Canada"
+      contextual-links='{"All contacts":"https://www.canada.ca/en/contact.html","Departments and agencies":"https://www.canada.ca/en/government/dept.html","About government":"https://www.canada.ca/en/government/system.html"}'
+      sub-links="{}"
+    ></gcds-footer>
+
+    <script type="module">
+      const form = document.querySelector("#initial-intentions-form");
+      const feedback = document.querySelector("#form-feedback");
+      const feedbackText = document.querySelector("#feedback-text");
+      const fields = [
+        ...form.querySelectorAll(
+          "gcds-input, gcds-select, gcds-radios, gcds-date-input, gcds-checkboxes",
+        ),
+      ];
+
+      function showFeedback(message) {
+        feedback.hidden = false;
+        feedbackText.textContent = message;
+        feedback.scrollIntoView({ block: "nearest" });
+      }
+
+      document.querySelector("#save-draft").addEventListener("click", () => {
+        showFeedback(
+          "Saving drafts is not connected in this prototype. No information has been stored.",
+        );
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        feedback.hidden = true;
+        await Promise.all(fields.map((field) => field.validate()));
+        const validity = await Promise.all(
+          fields.map((field) => field.checkValidity()),
+        );
+        if (validity.every(Boolean)) {
+          showFeedback(
+            "The form is complete, but this prototype is not connected to ISED. No information has been submitted.",
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
