@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review and manage your tower siting notification records."
+    />
+    <title>My notification records - Tower siting portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.css"
+    />
+    <script
+      type="module"
+      src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.0/dist/gcds/gcds.esm.js"
+    ></script>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      .account-summary {
+        margin-block-start: var(--gcds-spacing-300);
+        margin-inline-start: auto;
+        padding-inline-start: var(--gcds-spacing-300);
+      }
+
+      .account-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--gcds-spacing-150);
+      }
+
+      .account-row + .account-row {
+        margin-block-start: var(--gcds-spacing-150);
+      }
+
+      .create-action {
+        display: flex;
+        justify-content: flex-end;
+        margin-block: var(--gcds-spacing-300);
+      }
+
+      .attention-list {
+        margin: 0;
+        padding-inline-start: var(--gcds-spacing-300);
+        font: var(--gcds-font-text);
+      }
+
+      .attention-list li + li {
+        margin-block-start: var(--gcds-spacing-150);
+      }
+
+      .record-group {
+        margin-block-start: var(--gcds-spacing-300);
+        border: 1px solid var(--gcds-color-grayscale-100);
+        background: var(--gcds-color-white);
+        box-shadow: 0 3px 4px rgb(0 0 0 / 10%);
+      }
+
+      .record-group__heading {
+        margin: 0;
+        padding: var(--gcds-spacing-100) var(--gcds-spacing-200);
+        background: var(--gcds-color-grayscale-50);
+        color: var(--gcds-color-grayscale-800);
+        font: var(--gcds-font-text);
+        font-weight: 700;
+      }
+
+      .record-group--active .record-group__heading {
+        background: var(--gcds-color-blue-100);
+      }
+
+      .record-group--completed .record-group__heading {
+        background: var(--gcds-color-green-50);
+      }
+
+      .record-group--dropped .record-group__heading {
+        background: var(--gcds-color-grayscale-100);
+      }
+
+      .record-list {
+        margin: 0;
+        padding: var(--gcds-spacing-100) 0;
+        list-style: none;
+      }
+
+      .record-item {
+        padding: var(--gcds-spacing-100) var(--gcds-spacing-200);
+        overflow-wrap: anywhere;
+      }
+
+      gcds-date-modified {
+        display: block;
+        margin-block: var(--gcds-spacing-600);
+      }
+
+      @media (max-width: 30rem) {
+        .account-summary {
+          padding-inline-start: 0;
+        }
+
+        .account-row {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <gcds-header lang="en" lang-href="#" skip-to-href="#main-content">
+      <gcds-top-nav slot="menu" label="Tower siting portal" alignment="end">
+        <gcds-nav-link slot="home" href="./dashboard.html">
+          Tower siting portal
+        </gcds-nav-link>
+      </gcds-top-nav>
+
+      <gcds-breadcrumbs slot="breadcrumb">
+        <gcds-breadcrumbs-item href="./dashboard.html">
+          Tower siting portal
+        </gcds-breadcrumbs-item>
+      </gcds-breadcrumbs>
+
+      <div class="account-summary" slot="account">
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Signed in as:
+            <gcds-link href="#account" size="small">Wendi Smith</gcds-link>
+          </gcds-text>
+          <gcds-button button-role="" type="button" size="small">
+            Sign out
+          </gcds-button>
+        </div>
+        <div class="account-row">
+          <gcds-text size="small" margin-bottom="0">
+            Representing: ABC Corporation
+          </gcds-text>
+          <gcds-button
+            button-role="secondary"
+            type="link"
+            href="#change-company"
+            size="small"
+          >
+            Change company
+          </gcds-button>
+        </div>
+      </div>
+    </gcds-header>
+
+    <gcds-container id="main-content" layout="page" tag="main">
+      <gcds-heading tag="h1">My notification records</gcds-heading>
+
+      <gcds-notice
+        notice-role="warning"
+        notice-title="2 records need your attention"
+        notice-title-tag="h2"
+      >
+        <ul class="attention-list">
+          <li>
+            <gcds-link href="#elm-street">Elm Street Pole - 36 m</gcds-link>:
+            Awaiting LUA concurrence - 5 days remaining
+          </li>
+          <li>
+            <gcds-link href="#slater-rooftop">
+              Slater rooftop antenna - 16 m</gcds-link
+            >: Public concern response due in 18 days
+          </li>
+        </ul>
+      </gcds-notice>
+
+      <div class="create-action">
+        <gcds-button button-role="start" type="button">
+          + Create notification record
+        </gcds-button>
+      </div>
+
+      <section class="record-group" aria-labelledby="drafts">
+        <h2 class="record-group__heading" id="drafts">Drafts</h2>
+        <ul class="record-list">
+          <li class="record-item" id="riverside">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#riverside">
+                Riverside co-location modification
+              </gcds-link>
+            </gcds-text>
+            <gcds-text margin-bottom="0">Not yet submitted</gcds-text>
+          </li>
+          <li class="record-item" id="maple-ridge">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#maple-ridge">Maple ridge rooftop</gcds-link>
+            </gcds-text>
+            <gcds-text margin-bottom="0">Not yet submitted</gcds-text>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        class="record-group record-group--active"
+        aria-labelledby="active"
+      >
+        <h2 class="record-group__heading" id="active">Active</h2>
+        <ul class="record-list">
+          <li class="record-item" id="elm-street">
+            <gcds-text size="small" margin-bottom="150">
+              <gcds-icon name="warning-triangle" margin-right="100"></gcds-icon>
+              <strong>Action required</strong>
+            </gcds-text>
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#elm-street">Elm Street Pole - 36 m</gcds-link>
+            </gcds-text>
+            <gcds-text margin-bottom="0">
+              Awaiting LUA concurrence - 5 days remaining
+            </gcds-text>
+          </li>
+          <li class="record-item" id="slater-rooftop">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#slater-rooftop">
+                Slater rooftop antenna - 16 m
+              </gcds-link>
+            </gcds-text>
+            <gcds-text margin-bottom="0">
+              Public concern response due in 18 days
+            </gcds-text>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        class="record-group record-group--completed"
+        aria-labelledby="completed"
+      >
+        <h2 class="record-group__heading" id="completed">Completed</h2>
+        <ul class="record-list">
+          <li class="record-item" id="tamarack">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#tamarack"
+                >Tamarack self-support tower</gcds-link
+              >
+            </gcds-text>
+            <gcds-text margin-bottom="0">Built March 2026</gcds-text>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        class="record-group record-group--dropped"
+        aria-labelledby="dropped"
+      >
+        <h2 class="record-group__heading" id="dropped">Dropped</h2>
+        <ul class="record-list">
+          <li class="record-item" id="nepean">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#nepean">Nepean Industrial Park Tower</gcds-link>
+            </gcds-text>
+            <gcds-text margin-bottom="0"
+              >Alternative location selected</gcds-text
+            >
+          </li>
+          <li class="record-item" id="kanata-north">
+            <gcds-text margin-bottom="150">
+              <gcds-link href="#kanata-north"
+                >Kanata North Water Tower</gcds-link
+              >
+            </gcds-text>
+            <gcds-text margin-bottom="0">
+              Application withdrawn by proponent
+            </gcds-text>
+          </li>
+        </ul>
+      </section>
+
+      <gcds-date-modified>2026-08-30</gcds-date-modified>
+    </gcds-container>
+
+    <gcds-footer
+      display="compact"
+      lang="en"
+      contextual-heading="Government of Canada"
+      contextual-links='{"All contacts":"https://www.canada.ca/en/contact.html","Departments and agencies":"https://www.canada.ca/en/government/dept.html","About government":"https://www.canada.ca/en/government/system.html"}'
+      sub-links="{}"
+    ></gcds-footer>
+  </body>
+</html>
