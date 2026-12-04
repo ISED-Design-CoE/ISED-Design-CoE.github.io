@@ -1,0 +1,296 @@
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review and manage your tower siting notification records."
+    />
+    <title>My notification records - Tower siting portal</title>
+    <link
+      rel="stylesheet"
+      href="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/css/theme.min.css"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://wet-boew.github.io/themes-dist/GCWeb/wet-boew/css/noscript.min.css"
+      />
+    </noscript>
+    <style>
+      .account-summary {
+        margin-block: 20px;
+      }
+
+      .account-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+
+      .account-row + .account-row {
+        margin-block-start: 15px;
+      }
+
+      .account-row p {
+        margin: 0;
+      }
+
+      .create-action {
+        display: flex;
+        justify-content: flex-end;
+        margin-block: 30px;
+      }
+
+      .attention-list li + li {
+        margin-block-start: 15px;
+      }
+
+      .record-group {
+        margin-block-start: 30px;
+      }
+
+      .record-list {
+        margin: 0;
+        padding: 10px 0;
+        list-style: none;
+      }
+
+      .record-item {
+        padding: 10px 20px;
+        overflow-wrap: anywhere;
+      }
+
+      .record-item p:last-child {
+        margin-bottom: 0;
+      }
+
+      #wb-dtmd {
+        margin-block: 60px;
+      }
+
+      @media (max-width: 767px) {
+        .account-row,
+        .create-action {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Skip links">
+      <ul id="wb-tphp">
+        <li class="wb-slc">
+          <a class="wb-sl" href="#wb-cont">Skip to main content</a>
+        </li>
+        <li class="wb-slc">
+          <a class="wb-sl" href="#wb-info">Skip to "About this site"</a>
+        </li>
+      </ul>
+    </nav>
+
+    <header>
+      <div id="wb-bnr" class="container">
+        <div class="row">
+          <section id="wb-lng" class="col-xs-3 col-sm-12 pull-right text-right">
+            <h2 class="wb-inv">Language selection</h2>
+            <ul class="list-inline mrgn-bttm-0">
+              <li>
+                <a lang="fr" hreflang="fr" href="#">
+                  <span class="hidden-xs" translate="no">Français</span>
+                  <abbr
+                    title="Français"
+                    translate="no"
+                    class="visible-xs h3 mrgn-tp-sm mrgn-bttm-0 text-uppercase"
+                  >fr</abbr>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <div class="brand col-xs-9 col-sm-5 col-md-4">
+            <a href="https://www.canada.ca/en.html">
+              <img
+                src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/assets/sig-blk-en.svg"
+                alt="Government of Canada"
+              />
+              <span class="wb-inv"> / <span lang="fr">Gouvernement du Canada</span></span>
+            </a>
+          </div>
+          <div class="col-xs-12 col-sm-7 col-md-8">
+            <div class="account-summary">
+              <div class="account-row">
+                <p>Signed in as: <a href="#account">Wendi Smith</a></p>
+                <button class="btn btn-primary btn-sm" type="button">
+                  Sign out
+                </button>
+              </div>
+              <div class="account-row">
+                <p>Representing: ABC Corporation</p>
+                <a class="btn btn-default btn-sm" href="#change-company">
+                  Change company
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr />
+      <nav id="wb-bc" aria-label="Breadcrumb">
+        <h2>You are here:</h2>
+        <div class="container">
+          <ol class="breadcrumb">
+            <li><a href="./dashboard-wet.html">Tower siting portal</a></li>
+          </ol>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 id="wb-cont">My notification records</h1>
+
+      <section class="alert alert-warning" aria-labelledby="attention-heading">
+        <h2 id="attention-heading">2 records need your attention</h2>
+        <ul class="attention-list">
+          <li>
+            <a href="#elm-street">Elm Street Pole - 36 m</a>:
+            Awaiting LUA concurrence - 5 days remaining
+          </li>
+          <li>
+            <a href="#slater-rooftop">Slater rooftop antenna - 16 m</a>:
+            Public concern response due in 18 days
+          </li>
+        </ul>
+      </section>
+
+      <div class="create-action">
+        <a class="btn btn-success" href="./initial-intentions.html">
+          + Create notification record
+        </a>
+      </div>
+
+      <section class="panel panel-default record-group" aria-labelledby="drafts">
+        <header class="panel-heading">
+          <h2 class="panel-title" id="drafts">Drafts</h2>
+        </header>
+        <ul class="record-list">
+          <li class="record-item" id="riverside">
+            <p><a href="#riverside">Riverside co-location modification</a></p>
+            <p>Not yet submitted</p>
+          </li>
+          <li class="record-item" id="maple-ridge">
+            <p><a href="#maple-ridge">Maple ridge rooftop</a></p>
+            <p>Not yet submitted</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel panel-info record-group" aria-labelledby="active">
+        <header class="panel-heading">
+          <h2 class="panel-title" id="active">Active</h2>
+        </header>
+        <ul class="record-list">
+          <li class="record-item" id="elm-street">
+            <p class="small">
+              <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+              <strong>Action required</strong>
+            </p>
+            <p><a href="#elm-street">Elm Street Pole - 36 m</a></p>
+            <p>Awaiting LUA concurrence - 5 days remaining</p>
+          </li>
+          <li class="record-item" id="slater-rooftop">
+            <p><a href="#slater-rooftop">Slater rooftop antenna - 16 m</a></p>
+            <p>Public concern response due in 18 days</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel panel-success record-group" aria-labelledby="completed">
+        <header class="panel-heading">
+          <h2 class="panel-title" id="completed">Completed</h2>
+        </header>
+        <ul class="record-list">
+          <li class="record-item" id="tamarack">
+            <p><a href="#tamarack">Tamarack self-support tower</a></p>
+            <p>Built March 2026</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel panel-default record-group" aria-labelledby="dropped">
+        <header class="panel-heading">
+          <h2 class="panel-title" id="dropped">Dropped</h2>
+        </header>
+        <ul class="record-list">
+          <li class="record-item" id="nepean">
+            <p><a href="#nepean">Nepean Industrial Park Tower</a></p>
+            <p>Alternative location selected</p>
+          </li>
+          <li class="record-item" id="kanata-north">
+            <p><a href="#kanata-north">Kanata North Water Tower</a></p>
+            <p>Application withdrawn by proponent</p>
+          </li>
+        </ul>
+      </section>
+
+      <dl id="wb-dtmd">
+        <dt>Date modified:</dt>
+        <dd><time datetime="2026-08-30">2026-08-30</time></dd>
+      </dl>
+    </main>
+
+    <footer id="wb-info">
+      <h2 class="wb-inv" id="about-site">About this site</h2>
+      <div class="gc-main-footer">
+        <div class="container">
+          <nav aria-label="Government of Canada">
+            <h3>Government of Canada</h3>
+            <ul class="list-col-xs-1 list-col-sm-2 list-col-md-3">
+              <li>
+                <a href="https://www.canada.ca/en/contact.html">All contacts</a>
+              </li>
+              <li>
+                <a href="https://www.canada.ca/en/government/dept.html">
+                  Departments and agencies
+                </a>
+              </li>
+              <li>
+                <a href="https://www.canada.ca/en/government/system.html">
+                  About government
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="gc-sub-footer">
+        <div class="container d-flex align-items-center">
+          <nav aria-label="Government of Canada Corporate">
+            <h3 class="wb-inv">Government of Canada Corporate</h3>
+            <ul>
+              <li>
+                <a href="https://www.canada.ca/en/transparency/terms.html">
+                  Terms and conditions
+                </a>
+              </li>
+              <li>
+                <a href="https://www.canada.ca/en/transparency/privacy.html">Privacy</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="wtrmrk align-self-end">
+            <img
+              src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/assets/wmms-blk.svg"
+              alt="Symbol of the Government of Canada"
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+    <script src="https://wet-boew.github.io/themes-dist/GCWeb/wet-boew/js/wet-boew.min.js"></script>
+    <script src="https://wet-boew.github.io/themes-dist/GCWeb/GCWeb/js/theme.min.js"></script>
+  </body>
+</html>
